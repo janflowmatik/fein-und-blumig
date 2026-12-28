@@ -1,11 +1,8 @@
 ---
-import InfoPill from './InfoPill.astro';
 interface Props {
   heroImageUrl?: string;
-  infoText?: string;
-  infoActive?: boolean;
 }
-const { heroImageUrl, infoText, infoActive } = Astro.props;
+const { heroImageUrl } = Astro.props;
 const bgStyle = heroImageUrl
   ? `background-image:url('${heroImageUrl}')`
   : `background-image:url('/laden.png')`;
@@ -21,11 +18,6 @@ const bgStyle = heroImageUrl
     <h1 class="hero-title">fein und blumig</h1>
     <p class="hero-tagline">Wohnen <span aria-hidden="true">·</span> Schenken <span aria-hidden="true">·</span> Floristik</p>
     <a class="hero-cta" href="#kontakt">Jetzt vorbeikommen</a>
-    {infoActive && infoText && (
-      <div class="hero-info">
-        <InfoPill text={infoText} />
-      </div>
-    )}
   </div>
 </section>
 
@@ -72,10 +64,9 @@ const bgStyle = heroImageUrl
     display: inline-block; padding: 0.9rem 2.4rem;
     background: var(--rose-deep); color: white;
     font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase;
-    border-radius: 2px; border: none; cursor: pointer;
+    border-radius: 999px; border: none; cursor: pointer;
     font-family: 'Jost', sans-serif; transition: background 0.3s, transform 0.2s;
     text-decoration: none;
   }
   .hero-cta:hover { background: var(--rose-dark); transform: translateY(-2px); }
-  .hero-info { margin-top: 1.6rem; }
 </style>

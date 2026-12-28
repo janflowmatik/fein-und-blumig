@@ -1,0 +1,67 @@
+---
+import { WIEDER_DA, wiederDa } from '../lib/pause';
+const { wochentag, tag, monat, jahr } = wiederDa;
+---
+{/* Blendet die Pause ab dem Wiedereröffnungstag aus und die regulären Zeiten wieder ein */}
+<script is:inline define:vars={{ WIEDER_DA }}>
+  const heute = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+  if (heute >= WIEDER_DA) document.documentElement.classList.add('pause-vorbei');
+</script>
+
+<section class="winterpause nur-pause" aria-labelledby="winterpause-titel">
+  <div class="wp-card">
+    <p class="wp-date">
+      <span class="wp-small">{wochentag}</span>
+      <span class="wp-day">{tag}.</span>
+      <span class="wp-small">{monat} {jahr}</span>
+    </p>
+    <div class="wp-body">
+      <p class="section-label">Winterpause</p>
+      <h2 class="wp-title" id="winterpause-titel">Wir machen Pause und sind ab dem {tag}. {monat} wieder für Sie da</h2>
+      <p class="wp-text">Dankeschön für Ihre Besuche bei uns. Wir freuen uns darauf, Sie wiederzusehen!</p>
+      <p class="wp-sign">Ihr fein und blumig-Team</p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  html.pause-vorbei .nur-pause,
+  html:not(.pause-vorbei) .nur-offen { display: none; }
+</style>
+
+<style>
+  .winterpause { background: var(--white); padding: 4rem 2rem 0; }
+  .wp-card {
+    max-width: 1036px; margin: 0 auto;
+    display: grid; grid-template-columns: 260px 1fr;
+    background: var(--rose-pale); border: 1px solid var(--rose-mid); border-radius: 2px;
+  }
+  .wp-date {
+    background: var(--rose-dark); color: var(--white); text-align: center;
+    display: flex; flex-direction: column; justify-content: center; padding: 2rem 1rem;
+  }
+  .wp-small { font-size: 0.9rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .wp-day {
+    font-family: 'Cormorant Garamond', serif; font-variant-numeric: lining-nums;
+    font-size: 6rem; font-weight: 300; line-height: 1.1;
+  }
+  .wp-body { padding: 2.5rem 3rem; }
+  .wp-body .section-label { color: var(--rose-dark); }
+  .wp-title {
+    font-family: 'Cormorant Garamond', serif; font-variant-numeric: lining-nums;
+    font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 400; font-style: italic;
+    line-height: 1.15; text-wrap: balance; color: var(--bark); margin-bottom: 1rem;
+  }
+  .wp-text { font-size: 1.04rem; line-height: 1.7; color: var(--bark-light); }
+  .wp-sign {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 1.3rem; color: var(--rose-dark); margin-top: 0.8rem;
+  }
+  @media (max-width: 700px) {
+    .winterpause { padding: 2.5rem 1.5rem 0; }
+    .wp-card { grid-template-columns: 1fr; }
+    .wp-date { padding: 1.2rem 1rem; }
+    .wp-day { font-size: 4rem; }
+    .wp-body { padding: 1.8rem 1.5rem; }
+  }
+</style>

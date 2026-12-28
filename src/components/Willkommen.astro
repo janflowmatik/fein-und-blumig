@@ -1,5 +1,6 @@
 ﻿---
 import InfoPill from './InfoPill.astro';
+import { pauseAktiv, wiederDa } from '../lib/pause';
 interface RegularHour {
   tag: string;
   von?: string;
@@ -86,7 +87,12 @@ const displayHours = regularHours.filter((h) => !h.geschlossen);
         <p class="section-label">Wann Sie uns finden</p>
         <h2 class="section-title">Öffnungszeiten</h2>
         <div class="divider" aria-hidden="true"></div>
-        <table class="w-zeiten-table" aria-label="Öffnungszeiten fein und blumig">
+        {pauseAktiv && (
+          <p class="w-pause nur-pause">
+            Wir sind in der Winterpause. Ab {wiederDa.wochentag}, {wiederDa.tag}. {wiederDa.monat} {wiederDa.jahr} haben wir wieder wie gewohnt für Sie geöffnet.
+          </p>
+        )}
+        <table class:list={['w-zeiten-table', pauseAktiv && 'nur-offen']} aria-label="Öffnungszeiten fein und blumig">
           <tbody>
             {displayHours.map((h) => (
               <tr class="highlight">
@@ -233,6 +239,7 @@ const displayHours = regularHours.filter((h) => !h.geschlossen);
     margin-top: 2rem;
   }
   .w-info { margin-top: 1.5rem; }
+  .w-pause { font-size: 1.04rem; line-height: 1.8; color: var(--bark); }
   .w-zeiten-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
   .w-zeiten-table tr { border-bottom: 1px solid var(--rose-soft); }
   .w-zeiten-table td { padding: 0.75rem 0; font-size: 1.0rem; color: var(--bark-light); }

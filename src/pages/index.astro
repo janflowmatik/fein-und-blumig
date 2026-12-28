@@ -4,6 +4,7 @@ import Nav from '../components/Nav.astro';
 import EventBanner from '../components/EventBanner.astro';
 import Hero from '../components/Hero.astro';
 import OpeningHoursBanner from '../components/OpeningHoursBanner.astro';
+import Winterpause from '../components/Winterpause.astro';
 import Willkommen from '../components/Willkommen.astro';
 import Leistungen from '../components/Leistungen.astro';
 import Laden from '../components/Laden.astro';
@@ -13,6 +14,7 @@ import Kontakt from '../components/Kontakt.astro';
 import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { getSiteSettings, getOpeningHours, getHomePage, getActiveEvents, getLeistungenBilder, getInfoButton, urlFor, hasImageAsset } from '../lib/sanity';
+import { pauseAktiv } from '../lib/pause';
 
 export const prerender = true;
 
@@ -98,7 +100,8 @@ const galerieImages = (page?.galerieImages ?? [])
   <Nav />
   <EventBanner specialHours={hours?.specialHours} events={events} />
   <main>
-    <Hero heroImageUrl={heroImageUrl} infoText={infoPillText} infoActive={infoActive} />
+    <Hero heroImageUrl={heroImageUrl} />
+    {pauseAktiv && <Winterpause />}
     <OpeningHoursBanner regularHours={hours?.regularHours} adresse={adresse} />
     <Willkommen
       text={page?.willkommenText}

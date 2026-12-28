@@ -8,14 +8,14 @@ export const infoButton = defineType({
     defineField({
       name: 'aktiv',
       title: 'Info-Button & Banner anzeigen',
-      description: 'Schaltet die Info-Pill (Hero + Öffnungszeiten) und das Banner unter den Leistungen gemeinsam an/aus.',
+      description: 'Schaltet die Info-Pill (Öffnungszeiten) und das Banner unter den Leistungen gemeinsam an/aus.',
       type: 'boolean',
       initialValue: true,
     }),
     defineField({
       name: 'pillText',
       title: 'Text des Info-Buttons',
-      description: 'Erscheint als Pill im Hero (unter dem Button) und bei den Öffnungszeiten.',
+      description: 'Erscheint als Pill bei den Öffnungszeiten.',
       type: 'string',
       initialValue: 'Zeit verpasst? Jetzt auch 24/7 im Hurtig-Markt in Steinfeld!',
       validation: (R) => R.max(120),
