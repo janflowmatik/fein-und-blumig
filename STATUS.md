@@ -4,7 +4,6 @@ projekt: Website fein und blumig
 phase: Betreuung
 live_seit: 2026-05-01
 erinnerungen:
-  - 2026-12-05: ersten Monatsreport (November) prüfen
   - 2027-02-11: Winterpause vorbei, Tafel-Foto in der Willkommen-Sektion tauschen lassen
 ---
 
